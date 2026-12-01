@@ -10,8 +10,12 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CSS_VERSION = 9
+CSS_VERSION = 10
 STORE_SCRIPT = '<script src="/assets/store-device.js?v=1"></script>'
+MENU_SCRIPT = '<script src="/assets/menu.js?v=1" defer></script>'
+# The header links after the Apps menu: the same two everywhere. Support goes to the /support/ hub,
+# which links every app's privacy policy and support section (those URLs never change).
+NAV_LINKS = [('/#guides', 'Guides'), ('/support/', 'Support')]
 
 CHEVRON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 
@@ -62,6 +66,8 @@ def apply(path, html):
         html = html.replace(css, STORE_SCRIPT + '\n  ' + css)
     if 'class="nav" aria-label="Main"' not in html:
         return html
+    if MENU_SCRIPT not in html:
+        html = html.replace(STORE_SCRIPT, STORE_SCRIPT + '\n  ' + MENU_SCRIPT, 1)
     m = menu()
     if '<!-- apps-menu:start -->' in html:
         html = re.sub(r'<!-- apps-menu:start -->.*?<!-- apps-menu:end -->', lambda _: m, html, flags=re.S)
@@ -70,6 +76,11 @@ def apply(path, html):
                           lambda g: g[1] + m, html, count=1)
         if not n:
             raise SystemExit(f'{path}: no Apps link to replace')
+    here = '/support/' if path.parent.name == 'support' and path.name == 'index.html' else None
+    current = ' aria-current="page"'
+    links = ''.join(f'\n        <a href="{href}"{current if href == here else ""}>{label}</a>'
+                    for href, label in NAV_LINKS)
+    html = re.sub(r'(<!-- apps-menu:end -->).*?(\n\s*</nav>)', lambda g: g[1] + links + g[2], html, count=1, flags=re.S)
     return html
 
 

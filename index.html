@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ticerapps · Puzzle games and calculators</title>
-  <meta name="description" content="Puzzle games and calculators for iPhone, iPad and Android from Ticerapps: Music Block Puzzle, Strait Sweeper, Gem Sweeper and Apportionment Calculator.">
+  <title>Ticerapps · Puzzle games for iPhone and Android</title>
+  <meta name="description" content="Music Block Puzzle, Strait Sweeper and Gem Sweeper for iPhone, iPad and Android, plus Apportionment Calculator for dividing seats between groups.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0C1210">
   <link rel="canonical" href="https://ticerapps.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <script src="/assets/menu.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ticerapps">
-  <meta property="og:title" content="Ticerapps · Puzzle games and calculators">
+  <meta property="og:title" content="Ticerapps · Puzzle games for iPhone and Android">
   <meta property="og:description" content="Music Block Puzzle, Strait Sweeper, Gem Sweeper and Apportionment Calculator.">
   <meta property="og:url" content="https://ticerapps.com/">
   <meta property="og:image" content="https://ticerapps.com/assets/apps/quilt-bee/icon.webp">
@@ -52,9 +54,8 @@
       <a class="brand" href="/"><img class="logo" src="/assets/brand/ticerapps-logo.webp?v=2" alt="" width="32" height="32">Ticerapps</a>
       <nav class="nav" aria-label="Main">
         <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
-        <a href="#guides">Guides</a>
-        <a href="/support/">Privacy</a>
-        <a href="/support/#help">Support</a>
+        <a href="/#guides">Guides</a>
+        <a href="/support/">Support</a>
       </nav>
     </div>
   </header>
@@ -62,9 +63,8 @@
   <main id="main">
     <section class="wrap home-hero" aria-labelledby="hero-title">
       <div class="stack">
-        <p class="eyebrow">Independent games &amp; tools</p>
-        <h1 class="display" id="hero-title">Puzzle games and calculators.</h1>
-        <p class="lead">Music Block Puzzle, Strait Sweeper, Gem Sweeper and Apportionment Calculator. For iPhone, iPad and Android.</p>
+        <h1 class="display" id="hero-title">Puzzle games for iPhone and Android</h1>
+        <p class="lead">Music Block Puzzle, Strait Sweeper and Gem Sweeper, plus Apportionment Calculator for dividing seats between groups.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#apps">See the apps
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
@@ -105,7 +105,7 @@
         <article class="app-card">
           <header>
             <img class="icon" src="/assets/apps/gem-sweeper/icon.webp" alt="" width="384" height="384">
-            <div><h3>Gem Sweeper</h3><p class="kind">Minesweeper</p></div>
+            <div><h3>Gem Sweeper</h3><p class="kind">Minesweeper · no-guess</p></div>
           </header>
           <p>Play no-guess Minesweeper boards, learn the patterns in 50 puzzles, or race the clock in Pattern Rush.</p>
           <ul class="avail">
@@ -118,9 +118,9 @@
         <article class="app-card">
           <header>
             <img class="icon" src="/assets/apps/minesweeper/icon.webp" alt="" width="384" height="384">
-            <div><h3>Strait Sweeper</h3><p class="kind">Logic puzzle</p></div>
+            <div><h3>Strait Sweeper</h3><p class="kind">Minesweeper · coastline boards</p></div>
           </header>
-          <p>Classic minesweeper on coastal boards, plus classic grids and 44 hand-built puzzles.</p>
+          <p>Minesweeper on boards shaped like a real coastline, plus standard grids and 44 hand-built puzzles.</p>
           <ul class="avail">
             <li data-store="ios"><a href="https://apps.apple.com/us/app/minesweeper-strait-of-hormuz/id6795665498">App Store</a><span class="ok">Free · ★ 5.0</span></li>
             <li data-store="android"><a href="https://play.google.com/store/apps/details?id=com.ticer.minesweeperstraitofhormuz">Google Play</a><span class="ok">Free · ★ 5.0</span></li>
@@ -131,7 +131,7 @@
         <article class="app-card">
           <header>
             <img class="icon" src="/assets/apps/apportionment/icon.webp" alt="" width="384" height="384">
-            <div><h3>Apportionment Calculator</h3><p class="kind">Education</p></div>
+            <div><h3>Apportionment Calculator</h3><p class="kind">Calculator</p></div>
           </header>
           <p>Apportion seats with seven methods, compare the results, and see every step.</p>
           <ul class="avail">
@@ -160,7 +160,7 @@
         <a class="link-card" href="/apportionment-calculator/#methods">
           <span class="topic">Apportionment</span>
           <strong>The seven apportionment methods</strong>
-          <span>Hamilton, Jefferson, Webster, Huntington-Hill and more.</span>
+          <span>Hamilton, Jefferson, Webster, Huntington-Hill and more, with every step shown.</span>
         </a>
       </div>
     </section>

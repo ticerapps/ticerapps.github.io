@@ -6,7 +6,8 @@ step, analytics, cookies, third-party fonts, or trackers are added by this site.
 `assets/store-device.js` to select store links from the browser's device type, `assets/get.js`
 to forward the `/get/` links with their campaign tags, `assets/minesweeper/guides.js` on the pattern guide (the
 practice boards; no network calls or storage) and `assets/video.js` on app pages with a video
-(see Videos). The Apps menu works without JavaScript.
+(see Videos). The Apps menu works without JavaScript; `assets/menu.js` only adds Escape, click-away
+and focus-away closing.
 
 ## Videos
 
@@ -47,12 +48,16 @@ iOS `PwQH0BlwuKk`, Android Lite `UnJv9vU5REw` and Android Pro `B3Tlbm96bvs` Shor
 - `/support/`: privacy and support hub listing every app's policy.
 - `/quilt-bee/privacy/`, `/privacy/` (Strait Sweeper), `/gem-sweeper/privacy/`: policies. Store listings and released apps link to
   these exact URLs; never move them. The 2026-11-10 redesign changed only their header,
-  footer and stylesheet, not their text.
+  footer and stylesheet, not their text. On 2026-12-01 each header was given its app name,
+  and the policies now name the developer "Ticerapps" (earlier text said "Ticer Apps").
 - `/quilt-bee/delete-data/` was removed on 2026-11-10 at the owner's request: current Music Block Puzzle
   creates no accounts of its own (Play Games / Game Center only). Play Console's Data safety form
   was updated the same day (no account creation; data-deletion link
   `/quilt-bee/privacy/#choices`), and the Music Block Puzzle policy now routes deletion requests,
-  including earlier Firebase test-build records, to ticerapps@gmail.com.
+  including earlier Firebase test-build records, to ticerapps@gmail.com. Since 2026-12-01 the old
+  URL is a noindex redirect to `/quilt-bee/privacy/#choices`, so old links still land on the right section.
+- `/404.html`: the not-found page GitHub Pages serves for any missing path. Use root-relative links
+  only, because it is served at whatever URL was requested.
 - `/app-ads.txt`: authorized advertising seller declaration; retain the existing
   Google publisher ID `pub-9806107692884322`.
 - `/sitemap.xml`, `/robots.txt`: add new pages to the sitemap.
@@ -88,8 +93,9 @@ YouTube, Snapchat, Reddit, X, QR codes, a bio link or anywhere else:
 ## Tools
 
 - `python3 tools/site_chrome.py ~/Desktop/dev/apportionment-calculator` writes the Apps menu into
-  the header of every page in both repos and sets the `site.css?v=N` version (`CSS_VERSION`). Edit
-  the menu's apps and categories there, never by hand in a page.
+  the header of every page in both repos, sets the header links after it (`NAV_LINKS`: Guides and
+  Support, which goes to `/support/`), adds `assets/menu.js` and sets the `site.css?v=N` version
+  (`CSS_VERSION`). Edit the menu's apps and categories there, never by hand in a page.
 - `python3 tools/minesweeper/build_strategy.py` regenerates the pattern guide between its
   `patterns` markers. `patterns.py` holds the 12 examples; each one is proved against every
   possible mine placement before the page is written. `practice.py` holds the two lessons.

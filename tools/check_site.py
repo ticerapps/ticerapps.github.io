@@ -62,7 +62,7 @@ for f, page in pages.items():
     redirect = 'http-equiv="refresh"' in text
     if len(page.ids) != len(set(page.ids)): errors.append(f'{rel}: duplicate id')
     if not redirect and page.h1 != 1: errors.append(f'{rel}: {page.h1} h1 elements')
-    if not redirect and '/get/' not in url and page.canonical != [url]: errors.append(f'{rel}: canonical {page.canonical} != {url}')
+    if not redirect and '/get/' not in url and f.name != '404.html' and page.canonical != [url]: errors.append(f'{rel}: canonical {page.canonical} != {url}')
     if 'class="nav" aria-label="Main"' in text and 'apps-menu:start' not in text: errors.append(f'{rel}: no Apps menu (run tools/site_chrome.py)')
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         try: json.loads(block)

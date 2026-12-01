@@ -4,20 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>No-Guess Minesweeper: What It Means &amp; How It Works · Ticerapps</title>
-  <meta name="description" content="A no-guess Minesweeper board can be solved by logic alone. How a solver checks each board, why mines are capped near 21%, and what to do when you feel stuck.">
+  <meta name="description" content="A no-guess Minesweeper board can be solved by logic alone. How a solver checks each board, why no-guess games cap mine density, and what to do when you feel stuck.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0C1210">
   <link rel="canonical" href="https://ticerapps.com/minesweeper/no-guess/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
-  <link rel="stylesheet" href="/assets/minesweeper/guides.css">
+  <script src="/assets/menu.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
+  <link rel="stylesheet" href="/assets/minesweeper/guides.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ticerapps">
   <meta property="og:title" content="No-guess Minesweeper">
-  <meta property="og:description" content="A no-guess Minesweeper board can be solved by logic alone. How a solver checks each board, why mines are capped near 21%, and what to do when you feel stuck.">
+  <meta property="og:description" content="A no-guess Minesweeper board can be solved by logic alone. How a solver checks each board, why no-guess games cap mine density, and what to do when you feel stuck.">
   <meta property="og:url" content="https://ticerapps.com/minesweeper/no-guess/">
   <meta property="og:image" content="https://ticerapps.com/assets/apps/minesweeper/icon.webp">
   <script type="application/ld+json">
@@ -78,8 +80,7 @@
       <nav class="nav" aria-label="Main">
         <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
         <a href="/#guides">Guides</a>
-        <a href="/support/">Privacy</a>
-        <a href="/support/#help">Support</a>
+        <a href="/support/">Support</a>
       </nav>
     </div>
   </header>
@@ -93,10 +94,11 @@
     <div class="prose">
       <h2 id="meaning">What does no-guess mean?</h2>
       <p>An ordinary random board can force a 50/50: two tiles, one mine, and no clue anywhere that tells them apart. A <strong>no-guess</strong> board has a route from its opening to every safe tile using deductions only. You can still lose to a wrong move or a misplaced flag, but never to a coin flip the board forced on you.</p>
+      <div class="no-guess-figure"><div class="pattern-board" style="--cols:2" role="img" aria-label="A forced 50/50: two hidden tiles above two 1s"><span class="pattern-cell covered"><span class="hidden-symbol" aria-hidden="true">?</span></span><span class="pattern-cell covered"><span class="hidden-symbol" aria-hidden="true">?</span></span><span class="pattern-cell clue n1">1</span><span class="pattern-cell clue n1">1</span></div><p>A forced 50/50 in a corner. Both 1s touch the same two hidden tiles, so nothing on the board says which one is the mine. A no-guess generator throws this layout away.</p></div>
 
       <h2 id="how">How a no-guess board is made</h2>
       <ol>
-        <li><strong>You choose your opening.</strong> The game prepares the mine layout around that tap, keeping it and its neighbours clear.</li>
+        <li><strong>You choose your opening.</strong> The game prepares the mine layout around that tap, keeping it and its neighbors clear.</li>
         <li><strong>A solver checks it.</strong> It plays the board the way a careful player would, using only revealed clues and deductions, and tests whether every safe tile can be cleared.</li>
         <li><strong>You play the checked board.</strong> If the solver gets stuck, that layout is not used. What you get is a board with no forced guess.</li>
       </ol>
@@ -108,7 +110,7 @@
       <p>When a no-guess board seems stuck, the answer is there; it is usually one of these:</p>
       <ul>
         <li><strong>Subtract proven flags</strong> from every number they touch. A 2–3–2 above a flag is really a 1–2–1. <a href="/minesweeper/strategy/#reduction">See the worked example</a>.</li>
-        <li><strong>Compare overlapping numbers.</strong> Two clues that share most of their neighbours often settle the tiles they don’t share. <a href="/minesweeper/strategy/#one-one">1–1</a> and <a href="/minesweeper/strategy/#one-two">1–2</a> are the basic cases.</li>
+        <li><strong>Compare overlapping numbers.</strong> Two clues that share most of their neighbors often settle the tiles they don’t share. <a href="/minesweeper/strategy/#one-one">1–1</a> and <a href="/minesweeper/strategy/#one-two">1–2</a> are the basic cases.</li>
         <li><strong>Count the whole board</strong> near the end. If the mines left equal the mines one clue still needs, every other hidden tile is safe. <a href="/minesweeper/strategy/#counting">Endgame counting</a>.</li>
         <li><strong>Look elsewhere.</strong> A different edge of the opening may be easier to push forward.</li>
       </ul>
@@ -126,15 +128,15 @@
       </table></div>
     </div>
 
-    <section class="band wide-text" style="margin-top: 72px" aria-labelledby="play-title">
+    <section class="band wide-text theme-gem" style="margin-top: 72px" aria-labelledby="play-title">
       <div class="stack" style="gap: 16px">
-        <h2 id="play-title">44 hand-built puzzles</h2>
-        <p>In Strait Sweeper’s campaign, you can work out where the mines are from the clues on each board.</p>
-        <div class="actions"><a class="btn btn-gold" href="/minesweeper-strait-of-hormuz/">Get Strait Sweeper</a><a class="btn btn-ghost" href="/minesweeper/#games">Our Minesweeper games</a></div>
+        <h2 id="play-title">No-guess boards in Gem Sweeper</h2>
+        <p>Gem Sweeper uses no-guess boards by default, in four sizes and four difficulties.</p>
+        <div class="actions"><a class="btn btn-primary" href="/gem-sweeper/">About Gem Sweeper</a><a class="btn btn-ghost" href="/minesweeper/#games">All Minesweeper games</a></div>
       </div>
       <div class="shots-pair">
-        <img src="/assets/apps/minesweeper/shot-2.webp" alt="A Minesweeper board mid-game" width="540" height="960" loading="lazy">
-        <img src="/assets/apps/minesweeper/shot-3.webp" alt="A hand-built Minesweeper puzzle" width="540" height="960" loading="lazy">
+        <img src="/assets/apps/gem-sweeper/shot-1.webp" alt="A Gem Sweeper board with numbered tiles and two flags" width="540" height="1173" loading="lazy">
+        <img src="/assets/apps/gem-sweeper/shot-3.webp" alt="A timed Pattern Rush puzzle" width="540" height="1173" loading="lazy">
       </div>
     </section>
 

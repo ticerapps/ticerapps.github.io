@@ -10,9 +10,11 @@
   <link rel="canonical" href="https://ticerapps.com/quilt-bee/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <script src="/assets/menu.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ticerapps">
   <meta property="og:title" content="Music Block Puzzle">
@@ -61,8 +63,7 @@
       <nav class="nav" aria-label="Main">
         <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
         <a href="/#guides">Guides</a>
-        <a href="/support/">Privacy</a>
-        <a href="#support">Support</a>
+        <a href="/support/">Support</a>
       </nav>
     </div>
   </header>
@@ -90,7 +91,7 @@
     </section>
 
     <section class="wrap section" aria-labelledby="video-title">
-      <h2 class="section-title" id="video-title">See it in action</h2>
+      <h2 class="section-title" id="video-title">Gameplay video</h2>
       <div class="video gameplay-video" data-yt="vQ8dpz1dG-E" data-title="Music Block Puzzle gameplay"><a href="https://www.youtube.com/watch?v=vQ8dpz1dG-E" aria-label="Play: Music Block Puzzle gameplay (YouTube)"><img src="/assets/apps/quilt-bee/video.webp?v=2" alt="" width="1200" height="800" loading="lazy"><span class="video-play"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a></div>
       <p class="video-note">Nothing loads from YouTube until you press play.</p>
     </section>
@@ -134,8 +135,8 @@
     <section class="wrap section" id="support" aria-labelledby="help-title">
       <div class="help">
         <div>
-          <h2 id="help-title">A little help?</h2>
-          <p>Found a bug, have a question, or want to share a thought about Music Block Puzzle? We'd like to hear from you.</p>
+          <h2 id="help-title">Support</h2>
+          <p>Email us about bugs, questions or ideas for Music Block Puzzle.</p>
           <p class="contact"><a href="mailto:ticerapps@gmail.com?subject=Music%20Block%20Puzzle%20support">ticerapps@gmail.com</a></p>
         </div>
         <div>
@@ -146,12 +147,25 @@
       </div>
     </section>
 
+    <section class="wrap section" aria-labelledby="get-title">
+      <div class="get-band">
+        <div>
+          <h2 id="get-title">Get Music Block Puzzle</h2>
+          <p>Free · Contains ads · In-app purchases</p>
+        </div>
+        <div class="actions">
+          <a class="badge-link" data-store="ios" href="https://apps.apple.com/us/app/quilt-bee-block-puzzle/id6819063727"><img class="badge-apple" src="/assets/badges/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+          <a class="badge-link" data-store="android" href="https://play.google.com/store/apps/details?id=com.ticerapps.quiltbee"><img class="badge-google" src="/assets/badges/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap section" aria-labelledby="more-title">
       <h2 class="section-title" id="more-title" style="font-size: 26px; margin-bottom: 24px">More from Ticerapps</h2>
       <div class="grid-3">
-        <a class="mini" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Strait Sweeper</strong><small>Logic puzzle · iOS, Android</small></span></a>
-        <a class="mini" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Apportionment Calculator</strong><small>Education · iOS, Mac, Android</small></span></a>
-        <a class="mini" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Gem Sweeper</strong><small>Mine puzzle</small></span></a>
+        <a class="mini" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Strait Sweeper</strong><small>Minesweeper · iOS, Android</small></span></a>
+        <a class="mini" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Apportionment Calculator</strong><small>Calculator · iOS, Mac, Android</small></span></a>
+        <a class="mini" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="384" height="384" loading="lazy"><span><strong>Gem Sweeper</strong><small>Minesweeper · Android, iOS soon</small></span></a>
       </div>
     </section>
   </main>
@@ -166,6 +180,6 @@
       </nav>
     </div>
   </footer>
-  <script src="/assets/video.js" defer></script>
+  <script src="/assets/video.js?v=2" defer></script>
 </body>
 </html>

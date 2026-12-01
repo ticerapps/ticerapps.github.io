@@ -10,9 +10,11 @@
   <link rel="canonical" href="https://ticerapps.com/minesweeper/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <script src="/assets/menu.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ticerapps">
   <meta property="og:title" content="Minesweeper games and strategy guides">
@@ -101,7 +103,7 @@
           "name": "What do the numbers in Minesweeper mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A number counts the mines in the eight tiles around it, diagonals included. A 1 has exactly one mine among its neighbours. A blank tile (a zero) has none, so the game opens all of its neighbours for you."
+            "text": "A number counts the mines in the eight tiles around it, diagonals included. A 1 has exactly one mine among its neighbors. A blank tile (a zero) has none, so the game opens all of its neighbors for you."
           }
         },
         {
@@ -117,7 +119,7 @@
           "name": "What is no-guess Minesweeper?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A board that a solver has checked so that every safe tile can be reached by deduction from your first move. You can still lose to a mistake, but never to a forced coin flip. Gem Sweeper uses no-guess boards by default. Strait Sweeper offers configurable grid rules."
+            "text": "A board that a solver has checked so that every safe tile can be reached by deduction from your first move. You can still lose to a mistake, but never to a forced coin flip. Gem Sweeper uses no-guess boards by default. Strait Sweeper lets you set the rules for its classic grids, and its 44 campaign puzzles are built to be solved by logic."
           }
         },
         {
@@ -149,9 +151,8 @@
       <a class="brand" href="/"><img class="logo" src="/assets/brand/ticerapps-logo.webp?v=2" alt="" width="32" height="32">Ticerapps</a>
       <nav class="nav" aria-label="Main">
         <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
-        <a href="#guides">Guides</a>
-        <a href="/support/">Privacy</a>
-        <a href="/support/#help">Support</a>
+        <a href="/#guides">Guides</a>
+        <a href="/support/">Support</a>
       </nav>
     </div>
   </header>
@@ -164,15 +165,15 @@
     </section>
 
     <section class="wrap section" id="games" aria-labelledby="games-title">
-      <h2 class="section-title" id="games-title">Our Minesweeper games</h2>
+      <h2 class="section-title" id="games-title">The games</h2>
       <div class="grid-2">
         <article class="game-card">
           <img class="icon" src="/assets/apps/minesweeper/icon.webp" alt="Strait Sweeper icon" width="96" height="96">
           <div>
             <h3><a href="/minesweeper-strait-of-hormuz/">Strait Sweeper</a></h3>
-            <p>Classic rules on boards shaped like a real coastline, plus classic grids and a 44-puzzle campaign.</p>
-            <ul class="tags"><li>Free</li><li>iPhone, iPad, Android</li><li>★ 5.0</li></ul>
-            <div class="actions"><a class="btn btn-ghost" href="/minesweeper-strait-of-hormuz/">About the game</a></div>
+            <p>Standard rules on boards shaped like a real coastline, plus classic grids and a 44-puzzle campaign.</p>
+            <ul class="tags"><li>Free</li><li>iPhone, iPad, Android</li><li>Rated 5.0</li></ul>
+            <div class="actions"><a class="badge-link" data-store="ios" href="https://apps.apple.com/us/app/minesweeper-strait-of-hormuz/id6795665498"><img class="badge-apple" src="/assets/badges/app-store-badge.svg" alt="Download Strait Sweeper on the App Store" width="120" height="40"></a><a class="badge-link" data-store="android" href="https://play.google.com/store/apps/details?id=com.ticer.minesweeperstraitofhormuz"><img class="badge-google" src="/assets/badges/google-play-badge.png" alt="Get Strait Sweeper on Google Play" width="646" height="250"></a><a class="btn btn-ghost" href="/minesweeper-strait-of-hormuz/">About the game</a></div>
           </div>
         </article>
         <article class="game-card theme-gem">
@@ -181,7 +182,7 @@
             <h3><a href="/gem-sweeper/">Gem Sweeper</a> <span class="pill pill-new">NEW</span></h3>
             <p>Learn Minesweeper patterns in 50 puzzles. Play a no-guess board at your own pace or try the 60-second Pattern Rush.</p>
             <ul class="tags"><li>Free</li><li>No-guess by default</li></ul>
-            <div class="actions"><span class="soon-store" data-store="ios"><span><small>COMING SOON</small><strong>App Store</strong></span></span><a class="btn btn-primary" data-store="android" href="https://play.google.com/store/apps/details?id=com.ticerapps.gemsweeper">Get it on Google Play <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn btn-ghost" href="/gem-sweeper/">See what's inside</a></div>
+            <div class="actions"><span class="soon-store" data-store="ios"><span><small>COMING SOON</small><strong>App Store</strong></span></span><a class="badge-link" data-store="android" href="https://play.google.com/store/apps/details?id=com.ticerapps.gemsweeper"><img class="badge-google" src="/assets/badges/google-play-badge.png" alt="Get Gem Sweeper on Google Play" width="646" height="250"></a><a class="btn btn-ghost" href="/gem-sweeper/">See what's inside</a></div>
           </div>
         </article>
       </div>
@@ -191,7 +192,7 @@
       <div class="section-head"><h2 class="section-title" id="guides-title">Learn Minesweeper</h2><p>Free, with pictures and practice boards.</p></div>
       <div class="grid-3">
         <a class="link-card" href="/minesweeper/how-to-play/"><span class="topic">Beginner</span><strong>How to play Minesweeper</strong><span>The rules in three lines, what the numbers mean, flags, chording and your first move.</span></a>
-        <a class="link-card" href="/minesweeper/strategy/"><span class="topic">Strategy</span><strong>Minesweeper patterns: 12 visual examples</strong><span>1–1, 1–2–1, 1–2–2–1, corners, reductions and counting, with boards to practise on.</span></a>
+        <a class="link-card" href="/minesweeper/strategy/"><span class="topic">Strategy</span><strong>Minesweeper patterns: 12 visual examples</strong><span>1–1, 1–2–1, 1–2–2–1, corners, reductions and counting, with boards to practice on.</span></a>
         <a class="link-card" href="/minesweeper/no-guess/"><span class="topic">Explainer</span><strong>No-guess Minesweeper</strong><span>What makes a board fair, how a solver checks it, and why stuck doesn't always mean guess.</span></a>
       </div>
     </section>
@@ -210,7 +211,7 @@
           <li><a href="/minesweeper/strategy/#reduction">Reduce 2–3–2 to 1–2–1<small>Subtract proven flags</small></a></li>
           <li><a href="/minesweeper/strategy/#corner">1–3–1 corner<small>Three mines, one shape</small></a></li>
           <li><a href="/minesweeper/strategy/#counting">Use the whole-board count<small>Endgame counting</small></a></li>
-          <li><a href="/minesweeper/strategy/#fifty-fifty">Recognise a real 50/50<small>When logic runs out</small></a></li>
+          <li><a href="/minesweeper/strategy/#fifty-fifty">Recognize a real 50/50<small>When logic runs out</small></a></li>
       </ul>
     </section>
 
@@ -218,9 +219,9 @@
       <h2 class="section-title" id="faq-title">Minesweeper questions</h2>
       <div class="faq">
         <details><summary>Is Minesweeper luck or logic?</summary><p>Mostly logic. Every number tells you exactly how many mines touch that tile, and most boards can be cleared by combining those clues. An ordinary random board can still force a 50/50 guess; a no-guess board is generated so that it never does.</p></details>
-        <details><summary>What do the numbers in Minesweeper mean?</summary><p>A number counts the mines in the eight tiles around it, diagonals included. A 1 has exactly one mine among its neighbours. A blank tile (a zero) has none, so the game opens all of its neighbours for you.</p></details>
+        <details><summary>What do the numbers in Minesweeper mean?</summary><p>A number counts the mines in the eight tiles around it, diagonals included. A 1 has exactly one mine among its neighbors. A blank tile (a zero) has none, so the game opens all of its neighbors for you.</p></details>
         <details><summary>What is the 1–2–1 pattern?</summary><p>Three clues reading 1, 2, 1 along a straight edge of hidden tiles. The mines are under the two 1s and the tile under the 2 is safe. It is one of the most common shapes on any board.</p></details>
-        <details><summary>What is no-guess Minesweeper?</summary><p>A board that a solver has checked so that every safe tile can be reached by deduction from your first move. You can still lose to a mistake, but never to a forced coin flip. Gem Sweeper uses no-guess boards by default. Strait Sweeper offers configurable grid rules.</p></details>
+        <details><summary>What is no-guess Minesweeper?</summary><p>A board that a solver has checked so that every safe tile can be reached by deduction from your first move. You can still lose to a mistake, but never to a forced coin flip. Gem Sweeper uses no-guess boards by default. Strait Sweeper lets you set the rules for its classic grids, and its 44 campaign puzzles are built to be solved by logic.</p></details>
         <details><summary>Is the first click always safe?</summary><p>In both Ticerapps games, yes, by default. Mines are placed after your first tap, so the tile you choose and the tiles around it start clear. Gem Sweeper lets you switch this off for a harder start.</p></details>
         <details><summary>Is Strait Sweeper free to play?</summary><p>Yes. Strait Sweeper is free to download on iPhone, iPad and Android, with optional in-app purchases.</p></details>
       </div>

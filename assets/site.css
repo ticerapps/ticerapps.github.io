@@ -60,8 +60,8 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .nav a:hover, .nav a[aria-current="page"] { color: var(--mint); }
 .site-footer { border-top: 1px solid var(--rule); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-top: 28px; padding-bottom: 56px; font-size: 14px; color: var(--dim); }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.site-footer a { color: var(--dim); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.site-footer a { display: inline-block; padding: 11px 0; color: var(--dim); }
 .site-footer a:hover { color: var(--ink); }
 
 /* Type */
@@ -88,7 +88,9 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; overflow-wrap
 .btn-gold:hover { background: #FFE3A3; color: #1A1404; }
 .btn-ghost { border: 1px solid #2C3D35; color: var(--ink); }
 .btn-ghost:hover { border-color: var(--dim); color: var(--ink); }
-html:is([data-device="ios"], [data-device="mac"]) [data-store="android"],
+/* Hide the other store only on phones and tablets that cannot use it. Macs and other computers
+   keep every store, because people often browse on a computer and install on an Android phone. */
+html[data-device="ios"] [data-store="android"],
 html[data-device="play"] [data-store="ios"] { display: none; }
 .badge-link { display: inline-flex; align-items: center; border-radius: 10px; }
 .badge-apple { height: 52px; width: auto; }
@@ -125,9 +127,10 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .app-card .kind { margin: 2px 0 0; font-size: 14px; color: var(--dim); }
 .app-card > p { margin: 0; color: var(--soft); }
 .avail { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; }
-.avail li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.avail a { color: var(--ink); text-decoration: none; }
-.avail a:hover { color: var(--mint); text-decoration: underline; }
+.avail li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.avail a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+.avail a::after { content: "↗"; color: var(--accent); font-weight: 500; }
+.avail a:hover { color: var(--accent); text-decoration: underline; }
 .avail .ok { color: var(--mint); font-weight: 600; white-space: nowrap; }
 .avail .price { font-weight: 600; white-space: nowrap; }
 .avail .later { color: var(--dim); white-space: nowrap; }
@@ -196,7 +199,7 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .methods h2 { margin: 0; max-width: 760px; font-size: 34px; line-height: 1.12; font-weight: 700; }
 .methods p { margin: 0; color: #B6C3DA; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.chips li { padding: 10px 16px; border-radius: 999px; background: #1A2740; border: 1px solid #2F4670; font-weight: 500; }
+.chips li { padding: 8px 14px; border-radius: 8px; background: #1A2740; font-weight: 500; }
 .table-box { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); }
 .table-box table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
 .table-box th, .table-box td { padding: 16px 20px; text-align: left; vertical-align: top; }
@@ -216,6 +219,11 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .mini span { display: flex; flex-direction: column; }
 .mini strong { font-weight: 600; }
 .mini small { font-size: 14px; color: var(--dim); }
+
+/* Closing download row on app pages, so the install step is not only at the top */
+.get-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: 32px 36px; border-radius: 24px; background: var(--surface); border: 1px solid var(--line); }
+.get-band h2 { margin: 0 0 4px; font-size: 26px; }
+.get-band p { margin: 0; color: var(--dim); }
 
 /* Support hub */
 .narrow { max-width: 960px; }
@@ -272,7 +280,9 @@ html[data-device="play"] [data-store="ios"] { display: none; }
   .grid-4 { grid-template-columns: minmax(0, 1fr); }
   .hide-sm, .shots img:nth-child(1), .shots img:nth-child(3) { display: none; }
   .shots img:nth-child(2) { width: 62%; }
-  .band, .band.wide-text, .methods, .help, .callout, .featured-game { padding: 28px 20px; }
+  .band, .band.wide-text, .methods, .help, .callout, .featured-game, .get-band { padding: 28px 20px; }
+  .table-box table, .prose .table-box table { min-width: 0; }
+  .table-box th, .table-box td { padding: 12px; font-size: 14px; }
   .band h2 { font-size: 30px; }
   .section-title, .methods h2 { font-size: 28px; }
   .section { padding-bottom: 64px; }
@@ -334,6 +344,7 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .apps-item strong { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
 .apps-item small { display: block; font-size: 13px; color: var(--dim); font-weight: 400; }
 .apps-item .pill { margin-left: auto; font-size: 10px; padding: 2px 8px; }
+.apps-menu.dismissed .apps-panel { display: none; }
 .nav .apps-all { display: block; margin-top: 6px; padding: 12px 10px 6px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mint); }
 @media (max-width: 700px) {
   .site-header .wrap { position: relative; }
@@ -353,6 +364,9 @@ html[data-device="play"] [data-store="ios"] { display: none; }
 .game-card .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 14px; color: var(--dim); }
 .game-card .tags li::before { content: "✓ "; color: var(--mint); }
 .game-card .actions .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.game-card .badge-apple { height: 44px; }
+.game-card .badge-google { height: 66px; margin: -11px -8px; }
+.game-card .soon-store { min-height: 44px; padding: 0 16px; }
 .pattern-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .pattern-grid a { display: block; height: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
 .pattern-grid a:hover { background: var(--surface); border-color: #3A5246; color: var(--ink); }

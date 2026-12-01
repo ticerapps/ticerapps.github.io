@@ -10,10 +10,12 @@
   <link rel="canonical" href="https://ticerapps.com/minesweeper/how-to-play/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/assets/store-device.js?v=1"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=9">
-  <link rel="stylesheet" href="/assets/minesweeper/guides.css">
+  <script src="/assets/menu.js?v=1" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
+  <link rel="stylesheet" href="/assets/minesweeper/guides.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ticerapps">
   <meta property="og:title" content="How to play Minesweeper">
@@ -46,7 +48,7 @@
           "@type": "HowToStep",
           "position": 3,
           "name": "Chord a satisfied number",
-          "text": "When a number has as many flags around it as its value, tap it to open all of its other neighbours."
+          "text": "When a number has as many flags around it as its value, tap it to open all of its other neighbors."
         },
         {
           "@type": "HowToStep",
@@ -109,8 +111,7 @@
       <nav class="nav" aria-label="Main">
         <!-- apps-menu:start --><div class="apps-menu"><details class="apps-toggle"><summary aria-controls="apps-panel">Apps <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary></details><div class="apps-panel" id="apps-panel"><div class="apps-group"><a class="group-label" href="/minesweeper/">Minesweeper <span>Games &amp; guides →</span></a><a class="apps-item" href="/minesweeper-strait-of-hormuz/"><img src="/assets/apps/minesweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Strait Sweeper</strong><small>iOS · Android</small></span></a><a class="apps-item" href="/gem-sweeper/"><img src="/assets/apps/gem-sweeper/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Gem Sweeper</strong><small>Android · iOS soon</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Block puzzle</p><a class="apps-item" href="/quilt-bee/"><img src="/assets/apps/quilt-bee/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Music Block Puzzle</strong><small>iOS · Android</small></span></a></div><div class="apps-group"><p class="group-label" style="margin:0">Tools</p><a class="apps-item" data-store="ios" href="/apportionment-calculator/"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator</strong><small>iPhone · iPad · Mac</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon-lite.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Lite</strong><small>Android · Free</small></span></a><a class="apps-item" data-store="android" href="/apportionment-calculator/#versions"><img src="/assets/apps/apportionment/icon.webp" alt="" width="40" height="40" loading="lazy"><span><strong>Apportionment Calculator Pro</strong><small>Android · $4.99</small></span></a></div><a class="apps-all" href="/#apps">All apps →</a></div></div><!-- apps-menu:end -->
         <a href="/#guides">Guides</a>
-        <a href="/support/">Privacy</a>
-        <a href="/support/#help">Support</a>
+        <a href="/support/">Support</a>
       </nav>
     </div>
   </header>
@@ -119,14 +120,13 @@
     <p class="crumbs"><a href="/">Ticerapps</a> <span aria-hidden="true">/</span> <a href="/minesweeper/">Minesweeper</a> <span aria-hidden="true">/</span> How to play</p>
     <p class="eyebrow">Beginner guide</p>
     <h1>How to play Minesweeper</h1>
-    <p class="lead">The rules fit in three lines. The skill is in reading them quickly. This guide covers the rules, the controls on phone and computer, the first move, and how to read a board.</p>
+    <p class="lead">Minesweeper has three rules. This guide covers them, the controls on phone and computer, the first move, and how to read a board quickly.</p>
 
     <div class="prose">
       <h2 id="rules">The rules in three lines</h2>
-      <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="A 3 touching three mines, one of them diagonal"><span class="f">⚑</span><span></span><span></span><span></span><span class="o n3">3</span><span></span><span class="f">⚑</span><span></span><span class="f">⚑</span></div><p><strong>1. Every revealed number counts the mines in the eight tiles touching it</strong>, diagonals included. This 3 touches three mines, all of them in corners: a diagonal neighbour counts exactly the same as one straight above, below or beside it.</p></div>
+      <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="A 3 touching three mines, one of them diagonal"><span class="f">⚑</span><span></span><span></span><span></span><span class="o n3">3</span><span></span><span class="f">⚑</span><span></span><span class="f">⚑</span></div><p><strong>1. Every revealed number counts the mines in the eight tiles touching it</strong>, diagonals included. This 3 touches three mines, all of them in corners: a diagonal neighbor counts exactly the same as one straight above, below or beside it.</p></div>
       <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="Three 1s above a row: the middle hidden tile is the mine, the outer two are safe"><span class="o">1</span><span class="o">1</span><span class="o">1</span><span class="s">✓</span><span class="f">⚑</span><span class="s">✓</span><span></span><span></span><span></span></div><p><strong>2. Use the numbers to prove which hidden tiles are safe and which are mines.</strong> Three 1s above a row: the middle tile is the only one all three can see, so it is the mine, and the outer two are safe. Reveal the safe ones, flag the mine.</p></div>
       <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="A finished board: every safe tile revealed, the one mine flagged"><span class="o">1</span><span class="o">1</span><span class="o"></span><span class="f">⚑</span><span class="o">1</span><span class="o"></span><span class="o">1</span><span class="o">1</span><span class="o"></span></div><p><strong>3. Reveal every safe tile to win.</strong> Flags are not required to finish; only the safe tiles have to be opened. Reveal a mine and the game ends.</p></div>
-      <p>That is the whole game. Everything else is detail: how the controls work, what the first move guarantees, and how to read the numbers quickly.</p>
 
       <h2 id="controls">Controls</h2>
       <div class="table-box"><table>
@@ -144,12 +144,12 @@
       <p>In both Ticerapps games you cannot lose on the first tap. The mines are placed after you choose, the tile you tapped is kept clear, and so are the tiles around it, so you always start with numbers to work from. (Gem Sweeper lets you switch this protection off if you want a harder start.)</p>
       <p>Your first tap usually sets off a <strong>cascade</strong>. A tile with no neighbouring mines is a zero, and zeros have nothing to warn you about, so the game opens every connected zero automatically and stops at the first ring of numbers. Starting in the middle of a large open area gives the biggest opening.</p>
 
-      <h2 id="flags">Flags mean certainty, not guesses</h2>
+      <h2 id="flags">Only flag proven mines</h2>
       <div class="tip"><b>House rule</b><p>A flag says “this is a mine”. The mine counter trusts you, so a wrong flag is a logic error, never bad luck. If you are not sure, leave the tile alone and work another part of the board until the numbers settle the question.</p></div>
-      <p>Once the flags around a number match its count, tap the number to open its remaining neighbours. This move is called chording. If one of those flags is wrong, the tap can open a mine.</p>
+      <p>Once the flags around a number match its count, tap the number to open its remaining neighbors. This move is called chording. If one of those flags is wrong, the tap can open a mine.</p>
 
       <h2 id="reading">Reading the board</h2>
-      <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="Three 1s that all touch the same single hidden tile, which must be the mine"><span class="o">1</span><span class="o">1</span><span class="o">1</span><span class="x"></span><span class="f">⚑</span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span></div><p><strong>Once a number has as many unflagged hidden neighbours as the mines it still needs, all of them are mines.</strong> Here the three 1s all touch a single hidden tile, so it is the mine. With that flag placed, every 1 is satisfied, and any other hidden tile touching them is safe.</p></div>
+      <div class="diagram-row"><div class="tiles-mini" role="img" aria-label="Three 1s that all touch the same single hidden tile, which must be the mine"><span class="o">1</span><span class="o">1</span><span class="o">1</span><span class="x"></span><span class="f">⚑</span><span class="x"></span><span class="x"></span><span class="x"></span><span class="x"></span></div><p><strong>Once a number has as many unflagged hidden neighbors as the mines it still needs, all of them are mines.</strong> Here the three 1s all touch a single hidden tile, so it is the mine. With that flag placed, every 1 is satisfied, and any other hidden tile touching them is safe.</p></div>
       <p>Most of Minesweeper is repeating that read: find a number that is already fully explained, flag what it proves, reveal what it clears, and let the new numbers open the next read. The <a href="/minesweeper/strategy/">pattern guide</a> shows the named shapes, like 1–2–1, that let you skip steps.</p>
 
       <h2 id="difficulty">Difficulty is mine density</h2>
@@ -162,7 +162,7 @@
           <tr><td>Expert</td><td>30 × 16</td><td>99</td><td>21%</td></tr>
         </tbody>
       </table></div>
-      <p>The denser the board, the more often a random layout forces a guess. That is why no-guess boards cap their density; <a href="/minesweeper/no-guess/">how no-guess boards work</a>.</p>
+      <p>The denser the board, the more often a random layout forces a guess. That is why no-guess boards cap their density (see <a href="/minesweeper/no-guess/">how no-guess boards work</a>).</p>
     </div>
 
     <section class="band wide-text" style="margin-top: 72px" aria-labelledby="play-title">
