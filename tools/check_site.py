@@ -62,6 +62,12 @@ for f, page in pages.items():
     redirect = 'http-equiv="refresh"' in text
     if len(page.ids) != len(set(page.ids)): errors.append(f'{rel}: duplicate id')
     if not redirect and page.h1 != 1: errors.append(f'{rel}: {page.h1} h1 elements')
+    if rel in ('quilt-bee/index.html', 'quilt-bee/privacy/index.html'):
+        # Keep direct, identical 200 responses for released apps and old store links.
+        current = ROOT / rel.replace('quilt-bee/', 'music-block-puzzle/', 1)
+        if not current.is_file() or current.read_bytes() != f.read_bytes():
+            errors.append(f'{rel}: sync this legacy URL with {current.relative_to(ROOT)}')
+        url = url_for(current)
     if not redirect and '/get/' not in url and f.name != '404.html' and page.canonical != [url]: errors.append(f'{rel}: canonical {page.canonical} != {url}')
     if 'class="nav" aria-label="Main"' in text and 'apps-menu:start' not in text: errors.append(f'{rel}: no Apps menu (run tools/site_chrome.py)')
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):

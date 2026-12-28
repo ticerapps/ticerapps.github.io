@@ -18,15 +18,22 @@ Nothing loads from YouTube before that, which keeps the no-trackers promise abov
 privacy policy says so in its website section. The iframe sends `strict-origin-when-cross-origin`
 because YouTube's player refuses to load without a referrer, while the pages send none. Each
 video has VideoObject JSON-LD in the page head. Use `.video.tall` for a vertical Short and
-`.videos` for a row of them. Current videos: Gem Sweeper `VK5VexWlyZ0`, Music Block Puzzle `vQ8dpz1dG-E`,
+`.videos` for a row of them. Current videos: Gem Sweeper `VK5VexWlyZ0`, Music Block Puzzle `sMtHzetz2Ic`,
 Strait Sweeper `b3fSf2jTIck`, and on the Apportionment Calculator page the
 iOS `PwQH0BlwuKk`, Android Lite `UnJv9vU5REw` and Android Pro `B3Tlbm96bvs` Shorts.
 
 ## Pages
 
+The Music Block Puzzle store URLs are `/music-block-puzzle/` and
+`/music-block-puzzle/privacy/`. Keep the two old addresses serving identical
+HTML for released apps. After editing the new pages run
+`cp music-block-puzzle/index.html quilt-bee/index.html` and
+`cp music-block-puzzle/privacy/index.html quilt-bee/privacy/index.html`.
+`tools/check_site.py` checks both copies.
+
 - `/`: home. Every public app with its stores, prices and ratings, Music Block Puzzle as
   the featured new game, and guides.
-- `/quilt-bee/`: Music Block Puzzle page and support (`#support`). Free on the App Store (since
+- `/music-block-puzzle/`: Music Block Puzzle page and support (`#support`). Free on the App Store (since
   2026-11-21) and Google Play.
 - `/minesweeper-strait-of-hormuz/`: the Strait Sweeper app page. The existing path stays
   available for bookmarks and store links; the site presents the game as Strait Sweeper.

@@ -26,7 +26,7 @@ GROUPS = [
         ("/gem-sweeper/", "gem-sweeper", "Gem Sweeper", "Android · iOS soon", False, None),
     ]),
     ("Block puzzle", None, [
-        ("/quilt-bee/", "quilt-bee", "Music Block Puzzle", "iOS · Android", False, None),
+        ("/music-block-puzzle/", "quilt-bee", "Music Block Puzzle", "iOS · Android", False, None),
     ]),
     ("Tools", None, [
         ("/apportionment-calculator/", "apportionment", "Apportionment Calculator", "iPhone · iPad · Mac", False, "ios"),
